@@ -52,13 +52,18 @@ navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e
 /* ---- panel ---- */
 let alCerrar = null; function panel(t, ...h){ $('pt').textContent = t; $('pc').replaceChildren(...h); $('capa').hidden = false; const b = $('pc').querySelector('button'); if(b) b.focus(); }
 function cierra(){ $('capa').hidden = true; $('pc').replaceChildren(); const f = alCerrar; alCerrar = null; if(f) f(); if(marco) marco.focus(); }
-$('capa').addEventListener('click', e => { if(e.target === $('capa')) cierra(); }); addEventListener('keydown', e => { if(e.key === 'Escape' && !$('capa').hidden) cierra(); });
+$('capa').addEventListener('click', e => { if(e.target === $('capa') && !docs.length) cierra(); }); addEventListener('keydown', e => { if(e.key === 'Escape' && !$('capa').hidden) cierra(); });
 const aviso = (t, tit) => panel(tit || 'Aviso', p(t), boton('Aceptar', cierra));
 const TIPOS = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', pdf: 'application/pdf', zip: 'application/zip', json: 'application/json' };
 function documento(datos, nombre, tipo){ nombre = nombre.replace(/[\\/:*?"<>|]/g, '_'); docs.push(new File([datos], nombre, { type: TIPOS[nombre.split('.').pop().toLowerCase()] || tipo || 'application/octet-stream' })); verDocs(); }
-function verDocs(){ alCerrar = () => { docs = []; }; const da = async fs => { if(navigator.canShare && navigator.canShare({ files: fs })){ try{ await navigator.share({ files: fs }); }catch(e){ if(e.name !== 'AbortError') baja(fs); } } else baja(fs); };
+function verDocs(){ alCerrar = () => { docs = []; }; const est = p('', 'bien');
   const baja = fs => fs.forEach(f => { const u = URL.createObjectURL(f), a = nodo('a', { href: u, download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); });
-  panel(docs.length > 1 ? 'Documentos listos' : 'Documento listo', ...docs.map(f => nodo('div', { className: 'doc' }, nodo('span', { textContent: f.name }), boton('Abrir', () => da([f])))), ...(docs.length > 1 ? [boton('Enviar o guardar todos', () => da(docs.slice()))] : []), p('Elige Word, Archivos o la app que quieras. Aquí no se queda ninguna copia.', 'nota'), boton('Cerrar', cierra, true)); }
+  const da = async fs => { est.textContent = ''; if(!(navigator.canShare && navigator.canShare({ files: fs }))){ baja(fs); est.textContent = 'Descargado. Búscalo en la carpeta Descargas.'; return; }
+    try{ await navigator.share({ files: fs }); est.textContent = 'Hecho. Si elegiste «Guardar en Archivos», está en la app Archivos, en la carpeta que marcaste.'; }catch(e){ if(e.name === 'AbortError') est.textContent = 'No se ha guardado todavía. Pulsa otra vez y elige una opción.'; else{ console.error(e); baja(fs); est.textContent = 'Descargado. Búscalo en la app Archivos, en Descargas.'; } } };
+  const varios = docs.length > 1;
+  panel(varios ? 'Documentos listos' : 'Documento listo', p(varios ? docs.length + ' documentos. Todavía no están guardados.' : docs[0].name + '. Todavía no está guardado.'), boton(varios ? 'Guardar o enviar todos' : 'Guardar o enviar', () => da(docs.slice())),
+    ...(ios ? [nodo('ul', { className: 'ops' }, nodo('li', {}, nodo('b', { textContent: 'Guardar en Archivos' }), ': se queda en el iPhone. Elige la carpeta Descargas.'), nodo('li', {}, nodo('b', { textContent: 'Word' }), ': lo abre para verlo o cambiarlo.'), nodo('li', {}, nodo('b', { textContent: 'WhatsApp, Correo, AirDrop' }), ': lo envía.'))] : []), est,
+    ...(varios ? docs.map(f => nodo('div', { className: 'doc' }, nodo('span', { textContent: f.name }), boton('Guardar', () => da([f])))) : []), boton('Cerrar', cierra, true)); }
 
 /* ---- contador de uso: solo recuentos, con permiso, y lo manda la propia persona ---- */
 const mem = (k, v) => { try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){} return null; };

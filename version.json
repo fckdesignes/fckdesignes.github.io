@@ -1,5 +1,5 @@
 {
-"version": "P15-web1",
+"version": "P15-web2",
 "emisor": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETt9xVuZtdAd0gkd0EQUultZ8n2LkbNmM3gK_t3idSQ4bKe9nMGV6xGT5HUbtW0UyiR0o9H2HQZvTf3TmB7wjkw",
 "paquetes": [
 "lxml.zip",
@@ -16,8 +16,8 @@
 "m": "text/plain; charset=utf-8"
 },
 "/_c/centinela.dat": {
-"h": "eecbb00e46161e824eb88d348980f482a3e513ae91a14f30816539b30a95f8c0",
-"t": 1507070,
+"h": "7eec8cdd11c237e5eba6802328bca7d9f39e67d5d7fb1359d0aa737dde4d4ae2",
+"t": 1507605,
 "m": "application/octet-stream"
 },
 "/_c/icono-180.png": {
@@ -71,37 +71,37 @@
 "m": "application/octet-stream"
 },
 "/_c/pantalla.css": {
-"h": "d9564e962b910ca90b8c4e2c1df1029e6a1033e1acc3b6f54ca86d27685a3a13",
-"t": 2931,
+"h": "273763a96efa9d7273aa8a38f7508260575cf5dfd859deadfe549328365176d6",
+"t": 3008,
 "m": "text/css"
 },
 "/_c/pantalla.js": {
-"h": "d255ca997be0412eabfc59591208b4e793ecefd5bc5272d01894ee1fad8c53e9",
-"t": 18765,
+"h": "35dc73349c1de3b7cbdcdbae47c6a8b4018c83c217c931dc24e2ba232340432c",
+"t": 19655,
 "m": "text/javascript"
 },
 "/_c/puente.js": {
-"h": "ddba580f6381c6a53bbedc3a72afbaeeb6d73f8677c9603bcd0d9ab06ec8bc4d",
-"t": 7511,
+"h": "fdc1a27e072b25aed2f847f65dbb26ceacb9407febc0d7ee0c4a8aa073f71f08",
+"t": 7954,
 "m": "text/javascript"
 },
 "/_c/py/lxml.zip": {
-"h": "7408bd1dc755338c19a31f2dd6cfb8ebcc220c3fe646b335fcb7766ebd8b362b",
+"h": "430215c9fa7cd69831f49d9d4e099c84cd25a8ec79085c5bf496009ef49eff0b",
 "t": 2051611,
 "m": "application/zip"
 },
 "/_c/py/markupsafe.zip": {
-"h": "c99ac69dbc6cc67ea5a45dcb8e36ed914b6552a494aea45a9dd489556e8f4882",
+"h": "8b04abf3bc99fda5745f7aa486ffbff0f5705af3aa9d5947c1426c522020346c",
 "t": 9818,
 "m": "application/zip"
 },
 "/_c/py/numpy.zip": {
-"h": "9b31eb1e155196e3b689394fe2d7f5e3c755efd18b22807ca2a9fb8e37984c48",
+"h": "d357cd7ef1feff83d0963ce0961441db0c96d394b00bb706fd3bced5cef48eca",
 "t": 2459444,
 "m": "application/zip"
 },
 "/_c/py/pillow.zip": {
-"h": "1ce4563a95bdc88d66e77ab1baf27d0d522a54f08b0a3564a0ab28272657b017",
+"h": "50b0367dbe22ab84ca38bcae19b731b78a3780cf4611295155696f274c88f5fb",
 "t": 1033213,
 "m": "application/zip"
 },
