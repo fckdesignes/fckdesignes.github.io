@@ -1,5 +1,5 @@
 {
-"version": "P15-web3",
+"version": "P16-web4",
 "emisor": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETt9xVuZtdAd0gkd0EQUultZ8n2LkbNmM3gK_t3idSQ4bKe9nMGV6xGT5HUbtW0UyiR0o9H2HQZvTf3TmB7wjkw",
 "paquetes": [
 "lxml.zip",
@@ -16,8 +16,8 @@
 "m": "text/plain; charset=utf-8"
 },
 "/_c/centinela.dat": {
-"h": "2885ea4f4a10e27af2a82440d023d53224b8fa315d572dfc5fc0860c7ec9b5eb",
-"t": 1507605,
+"h": "7dcf59a324f375fa2d89be83315b3eced41f46b2052b4434d99878f7de93b6e3",
+"t": 1632458,
 "m": "application/octet-stream"
 },
 "/_c/icono-180.png": {
@@ -81,27 +81,27 @@
 "m": "text/javascript"
 },
 "/_c/puente.js": {
-"h": "d04f3ee8e72241174c757186750f45de0fa7e4c8cfb5c7af7a87b4751072326b",
-"t": 8053,
+"h": "77f4aa9c73eb7f78eff42c01be45af3640d465a5851689e01262e8304ff0b50e",
+"t": 8310,
 "m": "text/javascript"
 },
 "/_c/py/lxml.zip": {
-"h": "5e965bf758d9521a5f31c7e00dd7b9c8d8813c524a238c0db30ce5c9cec41108",
+"h": "31e2b0c7d6f8a4a48ef547735407f4e9c72b7024b10340c2d39b77b6b78d91f4",
 "t": 2051611,
 "m": "application/zip"
 },
 "/_c/py/markupsafe.zip": {
-"h": "50c84c449f7767e9c406cd8a77fc0ffc3cc262785ceeea8719e0f14954669e14",
+"h": "37a424fd247e6bde826ae8188eacd5fe6d6e464f7d9dd7f9b0fc4ac15983be38",
 "t": 9818,
 "m": "application/zip"
 },
 "/_c/py/numpy.zip": {
-"h": "2a36b9b8d261efb58b0b247d049d4b2b63c4675fcc89090172d6859d533ecc8c",
+"h": "bd164b37574aa09fbfdd70bd31b94923d89665610ab3dfad31f82b68e2b46055",
 "t": 2459444,
 "m": "application/zip"
 },
 "/_c/py/pillow.zip": {
-"h": "d0c5e16bc38afe5aee39937f595e2b6e0d8965811d0ee282e4e6883ce69c2fdf",
+"h": "f9bd44fad68d0f59b3ff8661228231b121724bcb8cc95d50f0922159ac65896d",
 "t": 1033213,
 "m": "application/zip"
 },
