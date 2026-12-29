@@ -1,0 +1,144 @@
+{
+"version": "P15-web1",
+"emisor": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETt9xVuZtdAd0gkd0EQUultZ8n2LkbNmM3gK_t3idSQ4bKe9nMGV6xGT5HUbtW0UyiR0o9H2HQZvTf3TmB7wjkw",
+"paquetes": [
+"lxml.zip",
+"markupsafe.zip",
+"numpy.zip",
+"pillow.zip",
+"puros.zip"
+],
+"escudos": true,
+"archivos": {
+"/_c/AVISOS.txt": {
+"h": "937fa439ade155d66b973002960226ec4877efef04e96bd7c94da9fc45a81ead",
+"t": 478,
+"m": "text/plain; charset=utf-8"
+},
+"/_c/centinela.dat": {
+"h": "eecbb00e46161e824eb88d348980f482a3e513ae91a14f30816539b30a95f8c0",
+"t": 1507070,
+"m": "application/octet-stream"
+},
+"/_c/icono-180.png": {
+"h": "e16468acc134b517868e231b8a21b6919d6772103fe163ac4c12c48c284f7742",
+"t": 6573,
+"m": "image/png"
+},
+"/_c/icono-192.png": {
+"h": "96942098ba3b5d548e79754b155ed341a3aded6b0ff0f91ce967d2412e69c8b3",
+"t": 6673,
+"m": "image/png"
+},
+"/_c/icono-512.png": {
+"h": "b8fd540ca4ee6969ac2a3110567ae5f65574d91a43a932ea48a45932e95add9f",
+"t": 16027,
+"m": "image/png"
+},
+"/_c/licencia.js": {
+"h": "a5b357de6aafccbc6a82c398b53568154d21460e46a1a7df04078db60f0f805e",
+"t": 7519,
+"m": "text/javascript"
+},
+"/_c/manifest.json": {
+"h": "28f1280140b1f78119ec79eaca718775c3e7855315613ae20186e3fb9cf75b0a",
+"t": 329,
+"m": "application/json"
+},
+"/_c/motor.js": {
+"h": "8a415638a6d3a93488f6753ee9eafb0ae430528f5658a259fced7ef13213bb68",
+"t": 3382,
+"m": "text/javascript"
+},
+"/_c/ocr/eng.traineddata": {
+"h": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+"t": 4113088,
+"m": "application/octet-stream"
+},
+"/_c/ocr/nucleo.js": {
+"h": "be3504705d7111d1d1f3f7f9dff326c26d334031ede36e31c4d3cf883027e982",
+"t": 124752,
+"m": "text/javascript"
+},
+"/_c/ocr/nucleo.wasm": {
+"h": "187d76742dfc0d8929f0b49a619f145bb6370730776c7bd0d3e20c6b2098808d",
+"t": 2871377,
+"m": "application/wasm"
+},
+"/_c/ocr/spa.traineddata": {
+"h": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
+"t": 2294433,
+"m": "application/octet-stream"
+},
+"/_c/pantalla.css": {
+"h": "d9564e962b910ca90b8c4e2c1df1029e6a1033e1acc3b6f54ca86d27685a3a13",
+"t": 2931,
+"m": "text/css"
+},
+"/_c/pantalla.js": {
+"h": "d255ca997be0412eabfc59591208b4e793ecefd5bc5272d01894ee1fad8c53e9",
+"t": 18765,
+"m": "text/javascript"
+},
+"/_c/puente.js": {
+"h": "ddba580f6381c6a53bbedc3a72afbaeeb6d73f8677c9603bcd0d9ab06ec8bc4d",
+"t": 7511,
+"m": "text/javascript"
+},
+"/_c/py/lxml.zip": {
+"h": "7408bd1dc755338c19a31f2dd6cfb8ebcc220c3fe646b335fcb7766ebd8b362b",
+"t": 2051611,
+"m": "application/zip"
+},
+"/_c/py/markupsafe.zip": {
+"h": "c99ac69dbc6cc67ea5a45dcb8e36ed914b6552a494aea45a9dd489556e8f4882",
+"t": 9818,
+"m": "application/zip"
+},
+"/_c/py/numpy.zip": {
+"h": "9b31eb1e155196e3b689394fe2d7f5e3c755efd18b22807ca2a9fb8e37984c48",
+"t": 2459444,
+"m": "application/zip"
+},
+"/_c/py/pillow.zip": {
+"h": "1ce4563a95bdc88d66e77ab1baf27d0d522a54f08b0a3564a0ab28272657b017",
+"t": 1033213,
+"m": "application/zip"
+},
+"/_c/py/puros.zip": {
+"h": "39902f70b7fbabe005a63365110d2681892786306c2f34b048410dec2916c9af",
+"t": 918494,
+"m": "application/zip"
+},
+"/_c/py/pyodide-lock.json": {
+"h": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+"t": 119077,
+"m": "application/json"
+},
+"/_c/py/pyodide.asm.mjs": {
+"h": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+"t": 1250259,
+"m": "text/javascript"
+},
+"/_c/py/pyodide.asm.wasm": {
+"h": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+"t": 9597892,
+"m": "application/wasm"
+},
+"/_c/py/pyodide.mjs": {
+"h": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70",
+"t": 17758,
+"m": "text/javascript"
+},
+"/_c/py/python_stdlib.zip": {
+"h": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+"t": 2545550,
+"m": "application/zip"
+},
+"/index.html": {
+"h": "cee9767a40ec191ef2138a995aa71e9bd97b85bb0581857bb6541a52361b7546",
+"t": 1618,
+"m": "text/html; charset=utf-8"
+}
+}
+}

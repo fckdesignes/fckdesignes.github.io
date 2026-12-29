@@ -1,0 +1,4 @@
+Esta página incluye programas libres de otras personas, con sus licencias:
+Pyodide (MPL-2.0) https://pyodide.org · Python (PSF) https://www.python.org · lxml (BSD) · Pillow (MIT-CMU) · NumPy (BSD)
+Flask, Werkzeug, Jinja, Click, ItsDangerous, MarkupSafe (BSD-3-Clause) · Blinker (MIT) · python-docx (MIT) · typing_extensions (PSF)
+Tesseract OCR y tesseract.js-core (Apache-2.0) https://github.com/naptha/tesseract.js-core · datos de idioma de tessdata_fast (Apache-2.0)
