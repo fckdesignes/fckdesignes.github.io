@@ -9,7 +9,9 @@ const Licencia = (() => {
   const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''), hoy = () => Math.floor(Date.now() / 864e5);
   const fecha = d => new Date(d * 864e5).toLocaleDateString('es-ES', { timeZone: 'UTC', day: '2-digit', month: '2-digit', year: 'numeric' });
   /* almacén */
-  const bd = (modo, f) => new Promise((ok, mal) => { const q = indexedDB.open('centinela', 1); q.onupgradeneeded = () => q.result.createObjectStore('x'); q.onerror = () => mal(q.error);
+  /* al volver de otra app, el iPhone puede dejar el almacén sin contestar: se espera un poco y se prueba otra vez */
+  const bd = async (modo, f) => { for(let n = 0; ; n++){ try{ return await bd1(modo, f); }catch(e){ if(n >= 2) throw e; await new Promise(r => setTimeout(r, 150)); } } };
+  const bd1 = (modo, f) => new Promise((ok, mal) => { setTimeout(() => mal(Error('El almacén del móvil no contesta')), 4000); const q = indexedDB.open('centinela', 1); q.onupgradeneeded = () => q.result.createObjectStore('x'); q.onerror = () => mal(q.error);
     q.onsuccess = () => { const t = q.result.transaction('x', modo), p = f(t.objectStore('x')); t.oncomplete = () => { q.result.close(); ok(p && p.result); }; t.onerror = t.onabort = () => { q.result.close(); mal(t.error); }; }; });
   const lee = k => bd('readonly', s => s.get(k)), pon = (k, v) => bd('readwrite', s => s.put(v, k)), quita = k => bd('readwrite', s => s.delete(k));
   let EMISOR = '';
