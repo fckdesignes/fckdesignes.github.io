@@ -1,7 +1,7 @@
 /* CENTINELA web · se añade a cada pantalla del programa: entrega los documentos a la app, prepara las fotos y aplica el modo sin datos personales. */
 (function(){
 'use strict';
-const W = window.__centinela || {}, arriba = (m, t) => parent.postMessage(m, location.origin, t || []);
+const W = window.__centinela || {}, arriba = m => { try{ parent.recibe(m); }catch(e){ console.error(e); parent.postMessage(m, location.origin); } };
 try{ if(localStorage.getItem('centinela_uso_no') === null) localStorage.setItem('centinela_uso_no', '1'); }catch(e){}       // el contador de uso, apagado hasta que la persona diga que sí
 if(navigator.serviceWorker) navigator.serviceWorker.register = () => Promise.resolve();
 const nombreDe = r => { const m = (r.headers.get('Content-Disposition') || '').match(/filename\*=UTF-8''([^;]+)/i) || (r.headers.get('Content-Disposition') || '').match(/filename="?([^";]+)/i); return m ? decodeURIComponent(m[1]) : 'documento'; };
@@ -37,7 +37,7 @@ function sinDatos(){ if(W.datos) return; document.documentElement.classList.add(
   const io = document.querySelector('input[type=file][name=io_foto]'); if(io) (io.closest('fieldset') || io.parentElement).setAttribute('data-ct-foto', '');
   tapa(document); new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => tapa(n)))).observe(document.body, { childList: true, subtree: true }); setInterval(() => tapa(document), 1500); }
 { const s = document.createElement('style'); s.textContent = 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.vi_taller,.vi_taller *,.vi_hojas,.vi_hojas *{-webkit-hyphens:manual!important;hyphens:manual!important;-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}'; (document.head || document.documentElement).appendChild(s); }       // Safari agranda la letra pequeña y parte palabras: descuadraba las tablas
-function inicio(){ if(location.pathname !== '/') return; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Ajustes'; b.style.cssText = 'display:block;margin:6px auto 26px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);color:#fff;font:600 .95rem system-ui;position:relative;z-index:2'; b.onclick = () => { try{ parent.ajustes(); }catch(e){ alert('No se ha podido abrir Ajustes. Cierra CENTINELA del todo y vuelve a abrirla.'); } }; document.body.appendChild(b);
+function inicio(){ if(location.pathname !== '/') return; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Ajustes'; b.style.cssText = 'display:block;margin:6px auto 26px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);color:#fff;font:600 .95rem system-ui;position:relative;z-index:2'; b.onclick = () => { try{ parent.ajustes(); }catch(e){ alert('No se ha podido abrir Ajustes. Cierra CENTINELA del todo y vuelve a abrirla. (' + e.message + ')'); } }; document.body.appendChild(b);
   setTimeout(() => { if(window.PinApp) PinApp.cuando(() => { let n = 0; const t = setInterval(() => { n = document.getElementById('un_capa') || document.getElementById('aviso_uso') || document.getElementById('pin_capa') ? 0 : n + 1; if(n > 4){ clearInterval(t); arriba({ tipo: 'entrado' }); } }, 200); });       // las preguntas, de una en una
   }, 0); }       // después de que el PIN haya cerrado la pantalla
 addEventListener('DOMContentLoaded', () => { sinDatos(); inicio(); arriba({ tipo: 'pantalla', p: location.pathname }); });
