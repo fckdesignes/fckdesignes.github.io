@@ -12,8 +12,8 @@ async function arrancar(m){
   a.iniciar(py.toPy(new Uint8Array(m.programa)), m.licencia, m.config || '', !!m.datos); if(m.escudos) a.escudos(py.toPy(m.escudos.es), py.toPy(m.escudos.gc)); m.programa = null;
   pide = a.pide; self.arr = a; }
 /* Tesseract, sin salir de este hilo: Python lo llama y espera la respuesta */
-async function abrirOcr(){ if(ocr) return; importScripts('/_c/ocr/nucleo.js'); const T = await self.TesseractCore({ locateFile: () => '/_c/ocr/nucleo.wasm', print: () => {}, printErr: () => {} });
-  ocr = { T, api: {} }; for(const l of ['spa', 'eng']) T.FS.writeFile(l + '.traineddata', await trae('ocr/' + l + '.traineddata')); }
+async function abrirOcr(){ if(ocr) return; if(!self.TesseractCore) importScripts('/_c/ocr/nucleo.js'); const T = await self.TesseractCore({ locateFile: () => '/_c/ocr/nucleo.wasm', print: () => {}, printErr: () => {} });
+  for(const l of ['spa', 'eng']) T.FS.writeFile(l + '.traineddata', await trae('ocr/' + l + '.traineddata')); ocr = { T, api: {} }; }       // solo vale cuando está entero: si se corta a medias, la próxima vez se carga otra vez
 function leer(b, idioma, psm, lista, tsv){ const { T, api } = ocr, bytes = b.toJs ? b.toJs() : b; if(b.destroy) b.destroy();
   if(!api[idioma]){ const a = new T.TessBaseAPI(); if(a.Init(null, idioma, 1) !== 0) throw Error('idioma ' + idioma); api[idioma] = a; } const a = api[idioma];
   a.SetVariable('tessedit_char_whitelist', lista || ''); a.SetPageSegMode(psm); T.FS.writeFile('/input', bytes); try{ if(a.SetImageFile(1, 0) === 1) throw Error('imagen'); a.Recognize(null); return tsv ? a.GetTSVText(0) : a.GetUTF8Text(); } finally{ a.Clear(); T.FS.unlink('/input'); } }

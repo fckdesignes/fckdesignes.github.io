@@ -6,12 +6,19 @@ try{ if(localStorage.getItem('centinela_uso_no') === null) localStorage.setItem(
 if(navigator.serviceWorker) navigator.serviceWorker.register = () => Promise.resolve();
 const nombreDe = r => { const m = (r.headers.get('Content-Disposition') || '').match(/filename\*=UTF-8''([^;]+)/i) || (r.headers.get('Content-Disposition') || '').match(/filename="?([^";]+)/i); return m ? decodeURIComponent(m[1]) : 'documento'; };
 const entrega = async (b, n) => arriba({ tipo: 'documento', nombre: n, tipoArchivo: b.type, datos: await b.arrayBuffer() });
-/* fotos: a JPEG y con tamaño razonable; el programa no abre HEIC */
-async function foto(f){ if(!(f instanceof File) || !f.size || !(/^image\//.test(f.type) || /\.hei[cf]$/i.test(f.name))) return f; if(/jpeg|png/.test(f.type) && f.size < 6e6) return f;
-  try{ const i = await createImageBitmap(f, { imageOrientation: 'from-image' }), k = Math.min(1, 3400 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); i.close();
-    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)); c.width = 0; return b ? new File([b], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f; }catch(e){ return f; } }
+/* fotos: siempre a un JPEG limpio, de 3400 px como mucho. El iPhone da HEIC (a veces con nombre o tipo de JPEG) y el programa no lo abre: se mira el contenido, no el nombre.
+   Se abre primero como imagen, igual que en la pantalla: si se ve, se puede leer. */
+const esImagen = f => /^image\//.test(f.type) || /\.(jpe?g|png|hei[cf]|webp|avif|tiff?|gif|bmp)$/i.test(f.name);
+const aLienzo = (d, w, h) => new Promise((ok, mal) => { if(!w || !h) return mal(Error('sin medidas')); const k = Math.min(1, 3400 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const x = c.getContext('2d'); if(!x) return mal(Error('sin lienzo')); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(d, 0, 0, c.width, c.height); c.toBlob(b => { c.width = c.height = 0; b && b.type === 'image/jpeg' && b.size > 1000 ? ok(b) : mal(Error('sin JPEG')); }, 'image/jpeg', .93); });
+const conImg = f => new Promise((ok, mal) => { const u = URL.createObjectURL(f), i = new Image(), fin = g => { clearTimeout(t); URL.revokeObjectURL(u); g(); }, t = setTimeout(() => fin(() => mal(Error('tarda'))), 20000); i.onload = () => aLienzo(i, i.naturalWidth, i.naturalHeight).then(b => fin(() => ok(b)), e => fin(() => mal(e))); i.onerror = () => fin(() => mal(Error('no se abre'))); i.src = u; });
+const conBitmap = async f => { const i = await createImageBitmap(f); try{ return await aLienzo(i, i.width, i.height); } finally{ i.close(); } };
+async function foto(f){ if(!(f instanceof Blob) || !f.size || !esImagen(f)) return f;
+  try{ const h = new Uint8Array(await f.slice(0, 4).arrayBuffer()); if(h[0] === 0x89 && h[1] === 0x50 && f.size < 6e6) return f; }catch(e){}       // capturas en PNG: tal cual
+  for(const m of [conImg, conBitmap]) try{ return new File([await m(f)], (f.name || 'foto').replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }); }catch(e){ console.error('foto', e); }
+  return f; }
 async function conFotos(b){ if(!(b instanceof FormData)) return b; const r = new FormData(); for(const [k, v] of b) r.append(k, v instanceof File ? await foto(v) : v); return r; }
 const F0 = window.fetch.bind(window); window.fetch = async (u, o) => F0(u, o && o.body instanceof FormData ? { ...o, body: await conFotos(o.body) } : o);
+{ const env = XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.send = function(b){ if(b instanceof FormData && [...b.values()].some(v => v instanceof Blob)) conFotos(b).then(x => env.call(this, x), () => env.call(this, b)); else env.call(this, b); }; }
 const FE = window.fetch;                       // sin pasar por el contador, que ya cuenta el envío del formulario
 /* formularios que descargan un documento */
 let trabajando = 0;

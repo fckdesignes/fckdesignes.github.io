@@ -1,5 +1,5 @@
 {
-"version": "P30-web6",
+"version": "P30-web7",
 "emisor": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETt9xVuZtdAd0gkd0EQUultZ8n2LkbNmM3gK_t3idSQ4bKe9nMGV6xGT5HUbtW0UyiR0o9H2HQZvTf3TmB7wjkw",
 "paquetes": [
 "lxml.zip",
@@ -51,8 +51,8 @@
 "m": "application/json"
 },
 "/_c/motor.js": {
-"h": "8a415638a6d3a93488f6753ee9eafb0ae430528f5658a259fced7ef13213bb68",
-"t": 3382,
+"h": "4fc30b446fcf1210c76a5fb4f4e9d3fe76719ff9c16d71889e856b2899595a7a",
+"t": 3502,
 "m": "text/javascript"
 },
 "/_c/ocr/eng.traineddata": {
@@ -86,8 +86,8 @@
 "m": "text/javascript"
 },
 "/_c/puente.js": {
-"h": "477049e81882a221212f236bc5a63cdb495c7d6f8524c80e96537c432cf38dce",
-"t": 8304,
+"h": "55727ce570d5f4787b7a05281d061abc1b68b54eb6d193b3ae3453db73d2f666",
+"t": 9747,
 "m": "text/javascript"
 },
 "/_c/py/lxml.zip": {
@@ -111,8 +111,8 @@
 "m": "application/zip"
 },
 "/_c/py/puros.zip": {
-"h": "39902f70b7fbabe005a63365110d2681892786306c2f34b048410dec2916c9af",
-"t": 918494,
+"h": "44d330858719763f3d73483b82b94b9fb4caa47b6a1daa4f6420e1baf5a056b0",
+"t": 920532,
 "m": "application/zip"
 },
 "/_c/py/pyodide-lock.json": {
