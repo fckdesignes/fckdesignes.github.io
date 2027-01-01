@@ -3,6 +3,30 @@
 'use strict';
 const W = window.__centinela || {}, arriba = m => { try{ parent.recibe(m); }catch(e){ console.error(e); parent.postMessage(m, location.origin); } };
 try{ if(localStorage.getItem('centinela_uso_no') === null) localStorage.setItem('centinela_uso_no', '1'); }catch(e){}       // el contador de uso, apagado hasta que la persona diga que sí
+/* ---- FACE ID: la llave de lo guardado se cifra con un secreto que el iPhone solo entrega tras reconocer la cara (WebAuthn, extensión PRF).
+   En el almacén solo queda la llave cifrada; el secreto no se guarda. Mismo trato que Huella.java en Android: pin.js no distingue. ---- */
+{ const KC = 'centinela_cara', lee = () => { try{ return JSON.parse(localStorage.getItem(KC)) || {}; }catch(e){ return {}; } }, graba = o => { try{ localStorage.setItem(KC, JSON.stringify(o)); return true; }catch(e){ return false; } };
+  const B = u => { let s = ''; new Uint8Array(u).forEach(x => { s += String.fromCharCode(x); }); return btoa(s); }, U = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), rnd = n => crypto.getRandomValues(new Uint8Array(n)), fin = (ok, d) => { if(window.huellaFin) window.huellaFin(ok, d); };
+  const ipad = /iPad/.test(navigator.userAgent), ios = /iPhone|iPad/.test(navigator.userAgent), nombre = ios ? (ipad ? 'Face ID o Touch ID' : 'Face ID') : 'la cara o la huella';
+  let puede = lee().si === 1, corta = null;
+  (async () => { let si = false; try{ si = !!window.PublicKeyCredential && !!crypto.subtle && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      if(si && PublicKeyCredential.getClientCapabilities){ const c = await PublicKeyCredential.getClientCapabilities(); if(c['extension:prf'] === false) si = false; } }catch(e){ si = false; }
+    puede = si; const o = lee(); if((o.si === 1) !== si){ o.si = si ? 1 : 0; graba(o); } })();
+  const llave = async (s, sal) => { const m = await crypto.subtle.importKey('raw', s, 'HKDF', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: sal, info: new TextEncoder().encode('CENTINELA-CARA-1') }, m, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); };
+  const seña = () => { if(corta) corta.abort(); corta = new AbortController(); return corta.signal; }, prf = c => { const r = c && c.getClientExtensionResults().prf; return r && r.results && r.results.first ? new Uint8Array(r.results.first) : null; };
+  const pide = async o => prf(await navigator.credentials.get({ signal: seña(), publicKey: { challenge: rnd(32), allowCredentials: [{ type: 'public-key', id: U(o.id), transports: ['internal'] }], userVerification: 'required', timeout: 60000, extensions: { prf: { eval: { first: U(o.s) } } } } }));
+  const H = window.CentinelaHuella = { nombre, error: '', nota: ios ? 'Si no te reconoce, el iPhone pedirá su propio código: que no lo sepa nadie más.' : '', disponible: () => puede, hay: () => !!lee().c, dentro(){},
+    quitar(){ const o = lee(); delete o.n; delete o.c; graba(o); },
+    /* si la clave ya se creó pero no dio el secreto a la primera, se reutiliza: no se llenan las Contraseñas del iPhone de copias */
+    async guardar(k){ H.error = ''; try{ const o = lee(); let s = null; if(!o.s){ o.s = B(rnd(32)); o.u = B(rnd(16)); }
+        if(o.id && o.fallo) delete o.id;      // la vez anterior no salió: se crea otra, que sustituye a la vieja
+        if(o.id){ o.fallo = 1; graba(o); s = await pide(o); }
+        if(!o.id){ const c = await navigator.credentials.create({ signal: seña(), publicKey: { challenge: rnd(32), rp: { name: 'CENTINELA' }, user: { id: U(o.u), name: 'CENTINELA', displayName: 'CENTINELA' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' }, timeout: 60000, extensions: { prf: { eval: { first: U(o.s) } } } } });
+          const r = c.getClientExtensionResults().prf; s = prf(c); if(!s && !(r && r.enabled)){ H.error = 'Este iPhone no lo permite. Actualiza iOS o sigue con el PIN.'; return fin(false); } o.id = B(c.rawId); graba(o); if(!s) s = await pide(o); }
+        if(!s || s.length < 32){ H.error = 'Este iPhone no lo permite. Actualiza iOS o sigue con el PIN.'; return fin(false); }
+        const n = rnd(12); o.c = B(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: n }, await llave(s, U(o.s)), U(k))); o.n = B(n); delete o.fallo; fin(graba(o)); }
+      catch(e){ if(e.name === 'AbortError') return; console.warn('cara', e.name); H.error = ios ? 'No se ha activado. Prueba otra vez. Si no sale, activa «Contraseñas y llavero» en los ajustes de iCloud del iPhone.' : ''; fin(false); } },
+    async pedir(){ const o = lee(); try{ const s = await pide(o); fin(true, B(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: U(o.n) }, await llave(s, U(o.s)), U(o.c)))); }catch(e){ if(e.name === 'AbortError') return; /* la sustituye otra petición */ console.warn('cara', e.name); fin(false); } } }; }
 if(navigator.serviceWorker) navigator.serviceWorker.register = () => Promise.resolve();
 const nombreDe = r => { const m = (r.headers.get('Content-Disposition') || '').match(/filename\*=UTF-8''([^;]+)/i) || (r.headers.get('Content-Disposition') || '').match(/filename="?([^";]+)/i); return m ? decodeURIComponent(m[1]) : 'documento'; };
 const entrega = async (b, n) => arriba({ tipo: 'documento', nombre: n, tipoArchivo: b.type, datos: await b.arrayBuffer() });
