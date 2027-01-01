@@ -1,5 +1,5 @@
 {
-"version": "P30-web7",
+"version": "P30-web8",
 "emisor": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETt9xVuZtdAd0gkd0EQUultZ8n2LkbNmM3gK_t3idSQ4bKe9nMGV6xGT5HUbtW0UyiR0o9H2HQZvTf3TmB7wjkw",
 "paquetes": [
 "lxml.zip",
@@ -81,13 +81,13 @@
 "m": "text/css"
 },
 "/_c/pantalla.js": {
-"h": "7e6076497beef66a7b7988fd969333008776c3e7f22c8d801735005a5407ee1b",
-"t": 21048,
+"h": "9ae2d8b6664ae85a4fac6d716194d258775abd740e695f15afa410ac575c3075",
+"t": 21381,
 "m": "text/javascript"
 },
 "/_c/puente.js": {
-"h": "55727ce570d5f4787b7a05281d061abc1b68b54eb6d193b3ae3453db73d2f666",
-"t": 9747,
+"h": "f75f335e2d5e392baa48c6c5a3b73ce6883042740297029704c909bd3ecc2c6e",
+"t": 17399,
 "m": "text/javascript"
 },
 "/_c/py/lxml.zip": {

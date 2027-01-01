@@ -52,3 +52,46 @@ function inicio(){ if(location.pathname !== '/') return;
   }, 0); }       // después de que el PIN haya cerrado la pantalla
 addEventListener('DOMContentLoaded', () => { sinDatos(); inicio(); arriba({ tipo: 'pantalla', p: location.pathname }); });
 })();
+/* ---------- FECHAS, HORAS Y CASILLAS EN EL IPHONE ----------
+   Safari de iPhone: showPicker() no hace nada con fechas y horas (y no avisa); el teclado de números no tiene «/» ni «:»;
+   al abrir el selector vacío pone ya el valor de hoy; a veces no manda «change» al salir de una casilla; y amplía la pantalla si la letra baja de 16 px. */
+(function(){
+const dos = v => String(v).padStart(2, '0'), esHora = e => e.placeholder === 'hh:mm' || /hora(?!rio)/i.test(e.name || ''), esFecha = e => e.placeholder === 'dd/mm/aaaa' || /fecha/i.test(e.name || '');
+const vale = e => !!e && e.tagName === 'INPUT' && e.type === 'text' && !e.readOnly && (esHora(e) || esFecha(e)), nacio = e => e.name === 'fecha_nac' || /nacimiento/i.test(e.getAttribute('aria-label') || '');
+/* lo tecleado, con sus separadores: 1130 → 11:30 · 930 → 09:30 · 010127 → 01/01/27 */
+function hora(v){ let a = '', b = '', s = false; for(const c of v){ if(c >= '0' && c <= '9'){ if(s) b += c; else if(!a){ a = c; if(c > '2'){ a = '0' + c; s = true; } } else if(+(a + c) > 23){ a = '0' + a; s = true; b = c; } else{ a += c; s = true; } } else if(a && !s){ a = dos(a); s = true; } } return a + (s ? ':' : '') + b.slice(0, 2); }
+function fecha(v){ const p = ['', '', ''], M = [31, 12]; let i = 0; for(const c of v){ if(c >= '0' && c <= '9'){ if(i === 2){ p[2] += c; continue; } if(!p[i]){ p[i] = c; if(+c > (i ? 1 : 3)){ p[i] = '0' + c; i++; } } else if(+(p[i] + c) > M[i]){ p[i] = '0' + p[i]; i++; if(i === 2) p[2] = c; else if(+c > 1){ p[1] = '0' + c; i = 2; } else p[1] = c; } else{ p[i] += c; i++; } } else if(i < 2 && p[i]){ p[i] = dos(p[i]); i++; } } return p[0] + (i > 0 ? '/' : '') + p[1] + (i > 1 ? '/' : '') + p[2].slice(0, 4); }
+const raro = v => /[^\d\s:.,\/\-hH]/.test(v);
+/* al salir: año de dos cifras, hora sin minutos, fecha sin año */
+function completa(e){ let v = e.value.trim(), m; if(!v || raro(v)) return e.value; if(esHora(e)){ v = hora(v); if(m = v.match(/^(\d{1,2}):?$/)) v = dos(m[1]) + ':00'; else if(m = v.match(/^(\d\d):(\d)$/)) v = m[1] + ':0' + m[2]; return v; }
+  v = fecha(v); const hy = new Date().getFullYear(); if(m = v.match(/^(\d\d)\/(\d{1,2})\/?$/)) return +m[2] ? m[1] + '/' + dos(m[2]) + (nacio(e) ? '' : '/' + hy) : v; if(m = v.match(/^(\d\d\/\d\d)\/(\d\d)$/)) return m[1] + '/' + (nacio(e) && +m[2] > hy % 100 ? 1900 + +m[2] : 2000 + +m[2]); return v; }
+const avisa = (e, t) => e.dispatchEvent(new Event(t, { bubbles: true }));
+addEventListener('input', ev => { const e = ev.target; if(!vale(e) || !/^insert/.test(ev.inputType || '') || raro(e.value) || e.selectionEnd !== e.value.length) return; const v = esHora(e) ? hora(e.value) : fecha(e.value); if(v !== e.value){ e.value = v; try{ e.setSelectionRange(v.length, v.length); }catch(x){} } }, true);
+const teclado = e => { if(vale(e) && e.inputMode !== 'numeric') e.inputMode = 'numeric'; };
+['touchstart', 'pointerdown', 'focusin'].forEach(t => addEventListener(t, ev => teclado(ev.target), { capture: true, passive: true }));
+/* si al salir no ha llegado «change», se manda: de él dependen avisos, guardado y copias entre casillas */
+let era = null, llego = false; const texto = e => e && ((e.tagName === 'INPUT' && /^(text|search|tel|email)$/.test(e.type)) || e.tagName === 'TEXTAREA');
+addEventListener('focusin', ev => { if(texto(ev.target)){ era = { e: ev.target, v: ev.target.value }; llego = false; } }, true);
+addEventListener('change', ev => { if(era && ev.target === era.e) llego = true; }, true);
+addEventListener('focusout', ev => { const e = ev.target, x = era; if(vale(e)){ const v = completa(e); if(v !== e.value){ e.value = v; avisa(e, 'input'); } } if(x && x.e === e){ era = null; setTimeout(() => { if(!llego && e.isConnected && e.value !== x.v) avisa(e, 'change'); }, 0); } }, true);
+
+/* el selector del iPhone se abre tocándolo de verdad: la casilla de fecha u hora, invisible, queda justo encima del botón */
+const st = document.createElement('style'); st.textContent = '.pk .pkn{pointer-events:auto!important;opacity:.011!important;z-index:3;right:0!important;top:0!important;bottom:0;width:48px!important;min-width:48px;max-width:48px;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;font-size:16px!important;-webkit-appearance:none;appearance:none;overflow:hidden;transform:none!important;color:transparent!important;background:transparent!important}.pk.pk_mia>input:not(.pkn){padding-right:50px}html.ct_letra input:not([type=checkbox]):not([type=radio]),html.ct_letra select,html.ct_letra textarea{font-size:16px!important}'; (document.head || document.documentElement).appendChild(st);
+const SVG = h => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' + (h ? '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' : '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>') + '</svg>';
+function prepara(w){ const n = w.querySelector('.pkn'), i = w.querySelector('input:not(.pkn)'), b = w.querySelector('.pkb'); if(!n || !i || n._ip) return; n._ip = true; const h = n.type === 'time'; let tocado = 0, vacio = false, veces = 0;
+  n.removeAttribute('aria-hidden'); n.setAttribute('aria-label', h ? 'Elegir hora' : 'Elegir fecha');
+  const pone = () => { const m = i.value.trim().match(h ? /^(\d{1,2})[:.](\d{2})$/ : /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/), v = !m ? '' : h ? dos(m[1]) + ':' + m[2] : m[3] + '-' + dos(m[2]) + '-' + dos(m[1]); if(n.value !== v) n.value = v; };
+  const saca = () => n.value ? h ? n.value.slice(0, 5) : n.value.split('-').reverse().join('/') : '';
+  ['touchstart', 'pointerdown'].forEach(t => n.addEventListener(t, () => { if(document.activeElement !== n) pone(); }, { passive: true }));
+  n.addEventListener('focus', () => { pone(); tocado = Date.now(); vacio = !i.value.trim(); veces = 0; });
+  const pasa = ev => { ev.stopImmediatePropagation(); const v = saca(); if(v === i.value) return; veces++; i.value = v; i.classList.remove('dudoso', 'cm_mal'); avisa(i, 'input'); avisa(i, 'change'); };
+  n.addEventListener('input', pasa, true); n.addEventListener('change', pasa, true);
+  /* una fecha de nacimiento que se ha quedado en «hoy» solo por abrir y cerrar no vale */
+  n.addEventListener('blur', () => { if(!h && nacio(i) && vacio && veces === 1){ const d = new Date(); if(i.value === dos(d.getDate()) + '/' + dos(d.getMonth() + 1) + '/' + d.getFullYear()){ i.value = ''; n.value = ''; avisa(i, 'input'); avisa(i, 'change'); } } avisa(i, 'focusout'); });
+  if(b){ b.tabIndex = -1; b.addEventListener('click', ev => { ev.stopImmediatePropagation(); ev.preventDefault(); pone(); n.focus(); n.click(); }, true); } }
+function monta(){ document.querySelectorAll('main form input').forEach(i => { if(!vale(i) || i.closest('.pk') || !i.name) return; const w = document.createElement('div'), h = esHora(i); w.className = 'pk pk_mia'; i.before(w); w.append(i); w.insertAdjacentHTML('beforeend', '<button type="button" class="pkb">' + SVG(h) + '</button><input type="' + (h ? 'time' : 'date') + '" class="pkn" tabindex="-1">'); });
+  document.querySelectorAll('.pk').forEach(prepara); document.querySelectorAll('input').forEach(teclado);
+  const l = () => document.documentElement.classList.toggle('ct_letra', parseFloat(getComputedStyle(document.documentElement).fontSize) < 16); l(); new MutationObserver(l).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] }); }
+if(document.readyState === 'loading') addEventListener('DOMContentLoaded', () => setTimeout(monta, 0)); else monta();
+window.__campos = { hora, fecha, completa };
+})();

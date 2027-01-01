@@ -97,6 +97,9 @@ let prep = 0; addEventListener('message', e => { if(e.origin !== location.origin
 function recibe(m){
   if(m.tipo === 'documento') documento(m.datos, m.nombre, m.tipoArchivo); else if(m.tipo === 'preparando') $('espera').hidden = m.n < 1; else if(m.tipo === 'aviso') aviso(m.t); else if(m.tipo === 'ajustes') ajustes(); else if(m.tipo === 'entrado'){ preguntaUso(); if($('capa').hidden) hayNueva(); } else if(m.tipo === 'enlace' && /^https:\/\//.test(m.u)) panel('Abrir enlace', p(m.u), nodo('a', { className: 'boton', href: m.u, target: '_blank', rel: 'noopener noreferrer', textContent: 'Abrir', onclick: () => setTimeout(cierra, 300) }), boton('Cancelar', cierra, true)); }
 
+/* al esconderse el teclado, el iPhone puede dejar la pantalla desplazada: se devuelve a su sitio */
+if(ios && window.visualViewport){ let t = 0; visualViewport.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if(innerHeight - visualViewport.height < 60 && $('hoja').hidden) scrollTo(0, 0); }, 120); }); }
+
 /* ---- entrada ---- */
 async function empieza(){
   if(!('serviceWorker' in navigator) || !window.indexedDB || !crypto.subtle || typeof WebAssembly !== 'object') return pinta(p(ios ? 'Abre esta dirección en Safari. Si ya estás en Safari, desactiva la navegación privada y actualiza iOS.' : 'Este navegador no sirve. Usa Safari, Chrome o Edge actualizados.', 'mal'));
