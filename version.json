@@ -1,5 +1,5 @@
 {
-"version": "2.0 beta 44",
+"version": "2.0 beta 44 (2)",
 "emisor": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETt9xVuZtdAd0gkd0EQUultZ8n2LkbNmM3gK_t3idSQ4bKe9nMGV6xGT5HUbtW0UyiR0o9H2HQZvTf3TmB7wjkw",
 "paquetes": [
 "lxml.zip",
@@ -21,8 +21,8 @@
 "m": "text/javascript"
 },
 "/_c/centinela.dat": {
-"h": "b5548a23d3524094b49c3ddb591d7bfd88d73c9b7c453233523730bed2dd2f95",
-"t": 2780488,
+"h": "3e9de8a0616b9ef27b0ccca9671d4c7adada7c65525d3554a6a39766a313dc0a",
+"t": 2780579,
 "m": "application/octet-stream"
 },
 "/_c/icono-180.png": {
