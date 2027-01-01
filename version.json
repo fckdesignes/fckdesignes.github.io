@@ -1,5 +1,5 @@
 {
-"version": "2.0 beta 44 (2)",
+"version": "2.0 beta 45",
 "emisor": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETt9xVuZtdAd0gkd0EQUultZ8n2LkbNmM3gK_t3idSQ4bKe9nMGV6xGT5HUbtW0UyiR0o9H2HQZvTf3TmB7wjkw",
 "paquetes": [
 "lxml.zip",
@@ -21,8 +21,8 @@
 "m": "text/javascript"
 },
 "/_c/centinela.dat": {
-"h": "3e9de8a0616b9ef27b0ccca9671d4c7adada7c65525d3554a6a39766a313dc0a",
-"t": 2780579,
+"h": "572bf677bced0a05c101703a72473128ed51994dd0f41f7580f72e21d2a67aef",
+"t": 2782546,
 "m": "application/octet-stream"
 },
 "/_c/icono-180.png": {
@@ -111,8 +111,8 @@
 "m": "application/zip"
 },
 "/_c/py/puros.zip": {
-"h": "4de1cd77d64d12f1fc2294dadc98c960f54c6e54f4a418f0d52e425eca2a16d0",
-"t": 919032,
+"h": "5944f60ab419a31d74f3f09d5917d3af7137eb9d05761698abb90cefd6958640",
+"t": 919063,
 "m": "application/zip"
 },
 "/_c/py/pyodide-lock.json": {
