@@ -1,5 +1,5 @@
 {
-"version": "P30-web9",
+"version": "2.0 beta 43",
 "emisor": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETt9xVuZtdAd0gkd0EQUultZ8n2LkbNmM3gK_t3idSQ4bKe9nMGV6xGT5HUbtW0UyiR0o9H2HQZvTf3TmB7wjkw",
 "paquetes": [
 "lxml.zip",
@@ -21,8 +21,8 @@
 "m": "text/javascript"
 },
 "/_c/centinela.dat": {
-"h": "af13493aaf7e04eca03e202b97769dc2907da8e937b67686812b7da00b2f5552",
-"t": 2574342,
+"h": "16d4ff7a681633b1f7b1fec623716eb191c7577cec23c96b07fb81f144f74905",
+"t": 2767663,
 "m": "application/octet-stream"
 },
 "/_c/icono-180.png": {
@@ -81,13 +81,13 @@
 "m": "text/css"
 },
 "/_c/pantalla.js": {
-"h": "9ae2d8b6664ae85a4fac6d716194d258775abd740e695f15afa410ac575c3075",
-"t": 21381,
+"h": "b7df608b9ad18568ede971c8072e1c199db87db5dfc99d8ba5168d142770d188",
+"t": 18938,
 "m": "text/javascript"
 },
 "/_c/puente.js": {
-"h": "2287a60a8c533d7864ef967766faffc3016c859c1f5018a6662270fa0cea1630",
-"t": 22065,
+"h": "a44eebf61ac76520928f8213eb224141450644f62a2f9568464d23d70a4cabcf",
+"t": 22087,
 "m": "text/javascript"
 },
 "/_c/py/lxml.zip": {
@@ -111,8 +111,8 @@
 "m": "application/zip"
 },
 "/_c/py/puros.zip": {
-"h": "44d330858719763f3d73483b82b94b9fb4caa47b6a1daa4f6420e1baf5a056b0",
-"t": 920532,
+"h": "4de1cd77d64d12f1fc2294dadc98c960f54c6e54f4a418f0d52e425eca2a16d0",
+"t": 919032,
 "m": "application/zip"
 },
 "/_c/py/pyodide-lock.json": {
